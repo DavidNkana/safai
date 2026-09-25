@@ -29,7 +29,7 @@
 
   // Reveal on scroll — only animate elements that start below the fold
   const targets = document.querySelectorAll(
-    '.section__head, .stat, .ecosystem__copy, .ecosystem__diagram, .project, .pillar, .plan, .cta__copy, .footer__col, .footer__brand'
+    '.section__head, .stat, .ecosystem__copy, .ecosystem__diagram, .project, .testimonial, .pillar, .plan, .cta__copy, .footer__col, .footer__brand'
   );
   const fold = window.innerHeight * 0.9;
   const animate = [];
@@ -53,6 +53,30 @@
     animate.forEach(el => io.observe(el));
   } else {
     animate.forEach(el => el.classList.add('is-in'));
+  }
+
+  // Lightweight scroll-driven depth for the portfolio phones. It is deliberately
+  // CSS-variable based so it stays smooth without creating a layout on every tick.
+  const portfolio = document.querySelectorAll('.project__screens');
+  let ticking = false;
+  const updatePortfolioDepth = () => {
+    portfolio.forEach(stage => {
+      const rect = stage.getBoundingClientRect();
+      const distance = (window.innerHeight * 0.5 - (rect.top + rect.height * 0.5)) / window.innerHeight;
+      const shift = Math.max(-28, Math.min(28, distance * 34));
+      stage.closest('.project')?.style.setProperty('--scroll-shift', `${shift}px`);
+    });
+    ticking = false;
+  };
+  const onPortfolioScroll = () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updatePortfolioDepth);
+      ticking = true;
+    }
+  };
+  if (portfolio.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('scroll', onPortfolioScroll, { passive: true });
+    updatePortfolioDepth();
   }
 
   // Smooth in-page anchors (CSS handles this but we offset for fixed nav)
