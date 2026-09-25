@@ -145,10 +145,10 @@
         <div class="designer__content">
           <span class="eyebrow"><span class="eyebrow__bar"></span>App designer</span>
           <h2 class="designer__title" id="designerTitle">Design it.<br/><span class="grad grad--orange">We develop it.</span></h2>
-           <p class="designer__intro" id="designerIntro">Let's build the real thing for you. Five quick steps and we'll have a direction worth talking about.</p>
+           <p class="designer__intro" id="designerIntro">Let's build the real thing for you. Seven quick steps and we'll have a direction worth talking about.</p>
 
           <div class="designer__progress" aria-live="polite">
-             <span class="designer__progress-label" id="designerProgressLabel">Step 1 of 5</span>
+             <span class="designer__progress-label" id="designerProgressLabel">Step 1 of 7</span>
             <div class="designer__progress-track"><span id="designerProgressBar"></span></div>
           </div>
 
@@ -165,7 +165,7 @@
                  </label>
                </div>
              </fieldset>
-             <fieldset class="designer__step" data-step="1">
+              <fieldset class="designer__step" data-step="1">
                <legend>What is the app about?</legend>
               <p class="designer__hint">Pick the lane that feels closest.</p>
               <div class="designer__options">
@@ -176,7 +176,7 @@
                  <label class="designer__option"><input type="radio" name="category" value="Something new"><span>Something new</span><small>A fresh idea with room to grow</small></label>
               </div>
             </fieldset>
-            <fieldset class="designer__step" data-step="1">
+             <fieldset class="designer__step" data-step="2">
               <legend>Who is it for?</legend>
               <p class="designer__hint">The people you want to make life better for.</p>
               <div class="designer__options">
@@ -187,7 +187,7 @@
                  <label class="designer__option"><input type="radio" name="audience" value="A specific audience"><span>A specific audience</span><small>You already know exactly who</small></label>
               </div>
             </fieldset>
-            <fieldset class="designer__step" data-step="2">
+             <fieldset class="designer__step" data-step="4">
               <legend>What should it feel like?</legend>
               <p class="designer__hint">Choose the energy people should feel when they open it.</p>
               <div class="designer__options">
@@ -198,7 +198,7 @@
                  <label class="designer__option"><input type="radio" name="style" value="Clean and confident"><span>Clean &amp; confident</span><small>Simple choices, clear next steps</small></label>
               </div>
             </fieldset>
-            <fieldset class="designer__step" data-step="3">
+             <fieldset class="designer__step" data-step="6">
               <legend>What is the big win?</legend>
               <p class="designer__hint">The outcome that would make this app a success.</p>
               <div class="designer__options">
@@ -208,25 +208,58 @@
                  <label class="designer__option"><input type="radio" name="outcome" value="Create measurable impact"><span>Create measurable impact</span><small>Move a meaningful local metric</small></label>
                  <label class="designer__option"><input type="radio" name="outcome" value="Reach more people"><span>Reach more people</span><small>Grow awareness and adoption</small></label>
                </div>
-               <div class="designer__summary" id="designerSummary" aria-live="polite"></div>
+                <div class="designer__summary" id="designerSummary" aria-live="polite"></div>
+              </fieldset>
+             <fieldset class="designer__step" data-step="3">
+               <legend>What should the screen structure be?</legend>
+               <p class="designer__hint">Choose the screen pattern that makes the idea instantly familiar.</p>
+               <div class="designer__options designer__options--archetypes">
+                 <label class="designer__option"><input type="radio" name="direction" value="Grid/catalogue"><span>Grid / catalogue</span><small>Browse a collection at a glance</small></label>
+                 <label class="designer__option"><input type="radio" name="direction" value="Chat"><span>Chat</span><small>Conversations that move things forward</small></label>
+                 <label class="designer__option"><input type="radio" name="direction" value="Ecommerce/store"><span>Ecommerce / store</span><small>Products, prices and a clear action</small></label>
+                 <label class="designer__option"><input type="radio" name="direction" value="News/editorial"><span>News / editorial</span><small>Lead with stories and strong headlines</small></label>
+                 <label class="designer__option"><input type="radio" name="direction" value="Community/feed"><span>Community / feed</span><small>People, posts and belonging</small></label>
+                 <label class="designer__option"><input type="radio" name="direction" value="Brochure/brand"><span>Brochure / brand</span><small>A focused story with a bold CTA</small></label>
+                 <label class="designer__option"><input type="radio" name="direction" value="Dashboard"><span>Dashboard</span><small>Metrics and actions in one view</small></label>
+               </div>
+             </fieldset>
+             <fieldset class="designer__step" data-step="5">
+               <legend>Pick your theme colours</legend>
+               <p class="designer__hint">Choose a starting palette. We can refine every detail together.</p>
+               <div class="designer__options designer__options--themes">
+                 <label class="designer__option designer__theme-option"><input type="radio" name="theme" value="Mzansi sunrise" data-colors="#e1232b,#ffb612"><span><i style="--swatch-a:#e1232b;--swatch-b:#ffb612"></i>Mzansi sunrise</span><small>Bold, warm and full of momentum</small></label>
+                 <label class="designer__option designer__theme-option"><input type="radio" name="theme" value="Forest &amp; cream" data-colors="#00853f,#f2e7cf"><span><i style="--swatch-a:#00853f;--swatch-b:#f2e7cf"></i>Forest &amp; cream</span><small>Grounded, human and welcoming</small></label>
+                 <label class="designer__option designer__theme-option"><input type="radio" name="theme" value="Midnight electric" data-colors="#5b8cff,#b794f4"><span><i style="--swatch-a:#5b8cff;--swatch-b:#b794f4"></i>Midnight electric</span><small>Focused, sharp and premium</small></label>
+                 <label class="designer__option designer__theme-option"><input type="radio" name="theme" value="Ocean mint" data-colors="#06b6d4,#7ce2c3"><span><i style="--swatch-a:#06b6d4;--swatch-b:#7ce2c3"></i>Ocean mint</span><small>Fresh, optimistic and clean</small></label>
+               </div>
+               <div class="designer__custom-colors">
+                 <label for="customColorA">Custom primary <input id="customColorA" name="customColorA" type="color" value="#e1232b" /></label>
+                 <label for="customColorB">Custom accent <input id="customColorB" name="customColorB" type="color" value="#ffb612" /></label>
+               </div>
              </fieldset>
             <div class="designer__controls">
               <button type="button" class="btn btn--ghost designer__back" data-designer-back disabled>Back</button>
               <button type="button" class="btn btn--primary designer__next" data-designer-next>Next <span aria-hidden="true">→</span></button>
-              <a class="btn btn--primary designer__submit" id="designerSubmit" href="mailto:info@saf-ai.co.za">Let's talk about your app <span aria-hidden="true">→</span></a>
-            </div>
+               <a class="btn btn--primary designer__submit" id="designerSubmit" href="mailto:info@saf-ai.co.za">Let's talk about your app <span aria-hidden="true">→</span></a>
+             </div>
+             <p class="designer__custom-note"><strong>Have a custom design already?</strong> Bring it to us — we can build from your Figma, sketches or reference apps.</p>
           </form>
         </div>
         <div class="designer__preview" aria-hidden="true">
            <div class="designer__preview-label">Live concept / <span id="previewCategory">your idea</span></div>
-           <div class="concept-phone" id="conceptPhone">
+           <div class="concept-phone concept-phone--grid" id="conceptPhone">
              <div class="concept-phone__notch"></div>
              <div class="concept-phone__top"><span id="previewGreeting">Good things, coming up</span><i></i></div>
              <div class="concept-phone__brand"><strong id="previewAppName">Your app</strong><small id="previewTagline">A starting point taking shape</small></div>
-             <div class="concept-phone__orb"></div>
-             <div class="concept-phone__screen-copy"><strong id="previewScreenTitle">Your next move</strong><small id="previewScreenMeta">Designed around your people</small></div>
-             <div class="concept-phone__cards"><span id="previewCardOne">Explore</span><span id="previewCardTwo">Connect</span><span id="previewCardThree">Grow</span></div>
-            <div class="concept-phone__nav"><b></b><b></b><b></b><b></b></div>
+              <div class="concept-phone__screen-copy"><strong id="previewScreenTitle">Your next move</strong><small id="previewScreenMeta">Designed around your people</small></div>
+              <div class="concept-phone__layout concept-phone__layout--grid" data-layout="grid"><div class="visual-card"><b>01</b><span>Explore</span></div><div class="visual-card"><b>02</b><span>Connect</span></div><div class="visual-card"><b>03</b><span>Grow</span></div></div>
+              <div class="concept-phone__layout concept-phone__layout--chat" data-layout="chat"><span class="chat-bubble chat-bubble--incoming">Hey, welcome 👋</span><span class="chat-bubble chat-bubble--outgoing">Let’s get started</span><span class="chat-bubble chat-bubble--incoming">Your people are here.</span></div>
+              <div class="concept-phone__layout concept-phone__layout--store" data-layout="store"><div class="product-card"><i></i><b>Local favourite</b><span>R249 · Add to bag</span></div><div class="product-card"><i></i><b>New arrival</b><span>R399 · View item</span></div></div>
+              <div class="concept-phone__layout concept-phone__layout--news" data-layout="news"><div class="news-image"></div><b>What matters now</b><span>Stories for your next move</span></div>
+              <div class="concept-phone__layout concept-phone__layout--community" data-layout="community"><div class="feed-post"><b>Nomsa shared an update</b><span>12 people are talking about this</span></div><div class="feed-post"><b>New in your community</b><span>Join the conversation →</span></div></div>
+              <div class="concept-phone__layout concept-phone__layout--brochure" data-layout="brochure"><div class="brochure-hero"><b>Make it matter.</b><span>One clear story.</span></div><strong>Discover more →</strong></div>
+              <div class="concept-phone__layout concept-phone__layout--dashboard" data-layout="dashboard"><div class="metric"><b>84%</b><span>Momentum</span></div><div class="metric"><b>1.2k</b><span>People reached</span></div><div class="dashboard-line"></div></div>
+             <div class="concept-phone__nav"><b></b><b></b><b></b><b></b></div>
           </div>
           <p class="designer__preview-note" id="previewNote">A starting point is already taking shape.</p>
         </div>
