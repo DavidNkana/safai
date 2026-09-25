@@ -1193,3 +1193,36 @@ main, header, footer { position: relative; z-index: 2; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== Legal pages ===== */
+.legal-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(225, 35, 43, 0.12), transparent 34%),
+    radial-gradient(circle at 92% 100%, rgba(0, 133, 63, 0.1), transparent 36%),
+    var(--bg);
+}
+.nav--legal { position: relative; }
+.legal-main { position: relative; z-index: 1; padding: clamp(90px, 12vw, 150px) 0 100px; }
+.legal-shell { width: min(820px, calc(100% - 40px)); margin: 0 auto; }
+.legal-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 22px; }
+.legal-shell h1 { font: 700 clamp(42px, 7vw, 78px)/1.02 var(--font-display); letter-spacing: -.04em; color: #fff; margin-bottom: 22px; }
+.legal-intro { max-width: 650px; color: var(--text); font: 500 clamp(18px, 2.5vw, 24px)/1.45 var(--font-display); }
+.legal-meta { margin-top: 18px; color: var(--text-dim); font-size: 13px; }
+.legal-notice { margin: 42px 0; padding: 20px 22px; border: 1px solid rgba(255, 182, 18, .3); border-left: 3px solid var(--yellow); border-radius: var(--radius-sm); background: rgba(255, 182, 18, .06); color: var(--text-muted); }
+.legal-notice strong { color: var(--yellow); }
+.legal-section { padding: 28px 0; border-top: 1px solid var(--border); }
+.legal-section h2 { color: #fff; font: 600 clamp(21px, 3vw, 30px)/1.2 var(--font-display); letter-spacing: -.02em; margin-bottom: 14px; }
+.legal-section p, .legal-section li { color: var(--text-muted); font-size: 16px; line-height: 1.75; }
+.legal-section p + p { margin-top: 14px; }
+.legal-section ul { list-style: disc; padding-left: 22px; }
+.legal-section li + li { margin-top: 8px; }
+.legal-section a { color: #6ee7a8; text-decoration: underline; text-underline-offset: 3px; }
+.legal-footer-links { display: flex; flex-wrap: wrap; gap: 22px; padding-top: 28px; }
+.legal-footer-links a { color: var(--green); font-weight: 600; }
+.legal-footer-links a:hover { color: #6ee7a8; }
+@media (max-width: 560px) {
+  .nav--legal .nav__cta { display: inline-flex; padding: 10px 14px; font-size: 13px; }
+  .legal-main { padding-top: 70px; }
+  .legal-section p, .legal-section li { font-size: 15px; }
+}
