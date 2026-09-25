@@ -287,15 +287,11 @@
           <p class="section__sub">Three products. Three different everyday problems. All designed, shipped and operated with local context at the centre.</p>
         </div>
 
-        <div class="projects">
-          <article class="project project--orange">
-              <div class="project__screens" aria-label="CAR FIND app screens">
-                <div class="phone phone--back" data-depth="0.12"><img src="assets/portfolio/carfind1.jpeg" alt="CAR FIND browse screen" /></div>
-                <div class="phone phone--middle" data-depth="0.2"><img src="assets/portfolio/carfind2.jpeg" alt="CAR FIND listing screen" /></div>
-                <div class="phone phone--front" data-depth="0.28"><img src="assets/portfolio/carfind3.jpeg" alt="CAR FIND details screen" /></div>
-              <span class="project__number">01 / 03</span>
-            </div>
+        <div class="portfolio-story" data-portfolio-story>
+          <div class="portfolio-story__steps" aria-label="Portfolio stories">
+          <article class="story-step project--orange is-active" data-story-step="0">
             <div class="project__body">
+              <span class="project__number">01 / 03</span>
               <div class="project__meta">
                 <span class="tag">Automotive</span>
                 <span class="tag tag--blue">Web</span>
@@ -313,14 +309,9 @@
             </div>
           </article>
 
-          <article class="project project--green">
-              <div class="project__screens" aria-label="Laudium Post News app screens">
-                <div class="phone phone--back" data-depth="0.12"><img src="assets/portfolio/laudium1.jpeg" alt="Laudium Post News feed screen" /></div>
-                <div class="phone phone--middle" data-depth="0.2"><img src="assets/portfolio/laudium2.jpeg" alt="Laudium Post News article screen" /></div>
-                <div class="phone phone--front" data-depth="0.28"><img src="assets/portfolio/laudium3.jpeg" alt="Laudium Post News markets screen" /></div>
-              <span class="project__number">02 / 03</span>
-            </div>
+          <article class="story-step project--green" data-story-step="1">
             <div class="project__body">
+              <span class="project__number">02 / 03</span>
               <div class="project__meta">
                 <span class="tag">Media</span>
                 <span class="tag tag--green">Community</span>
@@ -338,14 +329,9 @@
             </div>
           </article>
 
-          <article class="project project--blue">
-              <div class="project__screens" aria-label="Evasale app screens">
-                <div class="phone phone--back" data-depth="0.12"><img src="assets/portfolio/evasale1.jpeg" alt="Evasale home screen" /></div>
-                <div class="phone phone--middle" data-depth="0.2"><img src="assets/portfolio/evasale2.jpeg" alt="Evasale seller screen" /></div>
-                <div class="phone phone--front" data-depth="0.28"><img src="assets/portfolio/evasale3.jpeg" alt="Evasale checkout screen" /></div>
-              <span class="project__number">03 / 03</span>
-            </div>
+          <article class="story-step project--blue" data-story-step="2">
             <div class="project__body">
+              <span class="project__number">03 / 03</span>
               <div class="project__meta">
                 <span class="tag tag--blue">Ecommerce</span>
                 <span class="tag tag--green">Mobile</span>
@@ -362,6 +348,37 @@
               </a>
             </div>
           </article>
+          </div>
+
+          <aside class="portfolio-story__visual" aria-label="Selected portfolio app screens">
+            <div class="story-stage" data-story-stage>
+              <div class="story-stage__orbit story-stage__orbit--one"></div>
+              <div class="story-stage__orbit story-stage__orbit--two"></div>
+              <span class="story-stage__pin story-stage__pin--one"></span>
+              <span class="story-stage__pin story-stage__pin--two"></span>
+              <div class="story-panel project--orange is-active" data-story-panel="0" aria-label="CAR FIND app screens">
+                <div class="phone phone--back"><img src="assets/portfolio/carfind1.jpeg" alt="CAR FIND browse screen" /></div>
+                <div class="phone phone--middle"><img src="assets/portfolio/carfind2.jpeg" alt="CAR FIND listing screen" /></div>
+                <div class="phone phone--front"><img src="assets/portfolio/carfind3.jpeg" alt="CAR FIND details screen" /></div>
+              </div>
+              <div class="story-panel project--green" data-story-panel="1" aria-label="Laudium Post News app screens" hidden>
+                <div class="phone phone--back"><img src="assets/portfolio/laudium1.jpeg" alt="Laudium Post News feed screen" /></div>
+                <div class="phone phone--middle"><img src="assets/portfolio/laudium2.jpeg" alt="Laudium Post News article screen" /></div>
+                <div class="phone phone--front"><img src="assets/portfolio/laudium3.jpeg" alt="Laudium Post News markets screen" /></div>
+              </div>
+              <div class="story-panel project--blue" data-story-panel="2" aria-label="Evasale app screens" hidden>
+                <div class="phone phone--back"><img src="assets/portfolio/evasale1.jpeg" alt="Evasale home screen" /></div>
+                <div class="phone phone--middle"><img src="assets/portfolio/evasale2.jpeg" alt="Evasale seller screen" /></div>
+                <div class="phone phone--front"><img src="assets/portfolio/evasale3.jpeg" alt="Evasale checkout screen" /></div>
+              </div>
+              <div class="story-stage__label">Scroll to explore <span>↓</span></div>
+            </div>
+            <div class="story-indicators" role="tablist" aria-label="Choose portfolio story">
+              <button class="story-indicator is-active" type="button" role="tab" aria-selected="true" aria-label="Show CAR FIND" data-story-target="0"><span></span></button>
+              <button class="story-indicator" type="button" role="tab" aria-selected="false" aria-label="Show Laudium Post News App" data-story-target="1"><span></span></button>
+              <button class="story-indicator" type="button" role="tab" aria-selected="false" aria-label="Show EVASALE" data-story-target="2"><span></span></button>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

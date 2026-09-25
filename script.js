@@ -55,28 +55,65 @@
     animate.forEach(el => el.classList.add('is-in'));
   }
 
-  // Lightweight scroll-driven depth for the portfolio phones. It is deliberately
-  // CSS-variable based so it stays smooth without creating a layout on every tick.
-  const portfolio = document.querySelectorAll('.project__screens');
-  let ticking = false;
-  const updatePortfolioDepth = () => {
-    portfolio.forEach(stage => {
-      const rect = stage.getBoundingClientRect();
-      const distance = (window.innerHeight * 0.5 - (rect.top + rect.height * 0.5)) / window.innerHeight;
-      const shift = Math.max(-28, Math.min(28, distance * 34));
-      stage.closest('.project')?.style.setProperty('--scroll-shift', `${shift}px`);
+  // Scroll narrative: only the active story's screens are visible on the stage.
+  // IntersectionObserver keeps this cheap even on long portfolio pages.
+  const story = document.querySelector('[data-portfolio-story]');
+  if (story) {
+    const steps = [...story.querySelectorAll('[data-story-step]')];
+    const panels = [...story.querySelectorAll('[data-story-panel]')];
+    const indicators = [...story.querySelectorAll('[data-story-target]')];
+    const setStory = (index) => {
+      steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
+      panels.forEach((panel, i) => {
+        const active = i === index;
+        panel.classList.toggle('is-active', active);
+        panel.toggleAttribute('hidden', !active);
+      });
+      indicators.forEach((indicator, i) => {
+        const active = i === index;
+        indicator.classList.toggle('is-active', active);
+        indicator.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    indicators.forEach(indicator => {
+      indicator.addEventListener('click', () => {
+        const step = steps[Number(indicator.dataset.storyTarget)];
+        step?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     });
-    ticking = false;
-  };
-  const onPortfolioScroll = () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updatePortfolioDepth);
-      ticking = true;
+
+    if ('IntersectionObserver' in window) {
+      const storyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) setStory(Number(entry.target.dataset.storyStep));
+        });
+      }, { threshold: 0.45, rootMargin: '-12% 0px -12% 0px' });
+      steps.forEach(step => storyObserver.observe(step));
     }
-  };
-  if (portfolio.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('scroll', onPortfolioScroll, { passive: true });
-    updatePortfolioDepth();
+
+    let storyTicking = false;
+    const updateStoryFromScroll = () => {
+      const storyRect = story.getBoundingClientRect();
+      if (storyRect.bottom > 0 && storyRect.top < window.innerHeight) {
+        const viewportCenter = window.innerHeight * 0.5;
+        const nearest = steps.reduce((current, step) => {
+          const rect = step.getBoundingClientRect();
+          const distance = Math.abs((rect.top + rect.bottom) * 0.5 - viewportCenter);
+          return distance < current.distance ? { step, distance } : current;
+        }, { step: steps[0], distance: Infinity });
+        setStory(Number(nearest.step.dataset.storyStep));
+      }
+      storyTicking = false;
+    };
+    const onStoryScroll = () => {
+      if (!storyTicking) {
+        window.requestAnimationFrame(updateStoryFromScroll);
+        storyTicking = true;
+      }
+    };
+    window.addEventListener('scroll', onStoryScroll, { passive: true });
+    setStory(0);
   }
 
   // Smooth in-page anchors (CSS handles this but we offset for fixed nav)
