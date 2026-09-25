@@ -2,6 +2,14 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html {
+  scrollbar-color: var(--orange) #101014;
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #101014; }
+::-webkit-scrollbar-thumb { background: var(--orange); border: 2px solid #101014; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #ff5b61; }
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--bg);
@@ -269,6 +277,13 @@ main, header, footer { position: relative; z-index: 2; }
 @keyframes designer-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
 .designer__step legend { color: #fff; font: 600 clamp(24px, 3vw, 32px)/1.15 var(--font-display); letter-spacing: -.025em; }
 .designer__hint { color: var(--text-muted); margin: 8px 0 22px; }
+.designer__fields { display: grid; gap: 14px; }
+.designer__field { display: grid; gap: 7px; color: #fff; font-size: 13px; font-weight: 600; }
+.designer__field-label { display: block; }
+.designer__field-label em { color: var(--orange); font-style: normal; }
+.designer__field input { width: 100%; padding: 14px 15px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); outline: 0; background: rgba(255,255,255,.045); color: #fff; font: inherit; font-weight: 400; transition: border-color .2s, box-shadow .2s, background .2s; }
+.designer__field input::placeholder { color: var(--text-dim); }
+.designer__field input:focus { border-color: var(--orange); background: rgba(225,35,43,.07); box-shadow: 0 0 0 3px rgba(225,35,43,.14); }
 .designer__options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .designer__option { position: relative; display: block; padding: 16px; min-height: 91px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: rgba(255,255,255,.025); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
 .designer__option:hover { transform: translateY(-2px); border-color: var(--border-strong); background: rgba(255,255,255,.05); }
@@ -280,6 +295,7 @@ main, header, footer { position: relative; z-index: 2; }
 .designer__back { padding: 12px 20px; }
 .designer__back:disabled { opacity: .35; cursor: not-allowed; }
 .designer__submit { display: none; }
+.designer__summary { margin-top: 22px; padding: 13px 15px; border-left: 3px solid var(--yellow); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: rgba(255,182,18,.07); color: var(--text-muted); font-size: 12px; line-height: 1.5; }
 .designer__preview { display: grid; place-items: center; align-content: center; min-height: 100%; padding: 36px; border-left: 1px solid var(--border); background: radial-gradient(circle at 50% 35%, rgba(225,35,43,.2), transparent 58%), #111118; }
 .designer__preview-label { align-self: end; color: var(--text-dim); font: 600 11px var(--font-display); letter-spacing: .15em; text-transform: uppercase; }
 .designer__preview-label span { color: var(--orange); }
@@ -287,12 +303,21 @@ main, header, footer { position: relative; z-index: 2; }
 .concept-phone__notch { position: absolute; top: 8px; left: 50%; width: 62px; height: 8px; transform: translateX(-50%); border-radius: 99px; background: #09090c; }
 .concept-phone__top { display: flex; justify-content: space-between; color: #fff; font: 600 8px var(--font-display); }
 .concept-phone__top i { width: 17px; height: 17px; border-radius: 50%; background: var(--green); box-shadow: 0 0 18px var(--green-glow); }
+.concept-phone__brand { margin-top: 17px; }
+.concept-phone__brand strong, .concept-phone__screen-copy strong { display: block; overflow: hidden; color: #fff; font: 700 15px/1.15 var(--font-display); text-overflow: ellipsis; white-space: nowrap; }
+.concept-phone__brand small, .concept-phone__screen-copy small { display: block; overflow: hidden; margin-top: 4px; color: rgba(255,255,255,.58); font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
 .concept-phone__orb { width: 100%; aspect-ratio: 1; margin: 22px 0 14px; border-radius: 43% 57% 63% 37% / 40% 36% 64% 60%; background: linear-gradient(135deg, var(--concept-a, var(--orange)), var(--concept-b, var(--yellow)) 48%, var(--green)); box-shadow: 0 10px 35px var(--orange-glow); transform: rotate(-18deg); transition: border-radius .4s, background .4s; }
-.concept-phone__line { width: 62%; height: 5px; margin: 7px 0; border-radius: 99px; background: rgba(255,255,255,.2); }
-.concept-phone__line--wide { width: 88%; height: 8px; background: rgba(255,255,255,.75); }
+.concept-phone__screen-copy { margin-top: -2px; }
+.concept-phone__screen-copy strong { font-size: 10px; }
+.concept-phone__cards span { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; color: rgba(255,255,255,.75); font-size: 6px; text-overflow: ellipsis; white-space: nowrap; }
 .concept-phone__cards { display: flex; gap: 5px; margin-top: 15px; }
 .concept-phone__cards span { flex: 1; height: 47px; border-radius: 8px; background: rgba(255,255,255,.11); }
 .concept-phone__cards span:first-child { background: rgba(225,35,43,.55); }
+.concept-phone--calm { border-radius: 40px; }
+.concept-phone--calm .concept-phone__orb { border-radius: 50%; transform: rotate(0); }
+.concept-phone--playful .concept-phone__orb { border-radius: 28% 72% 42% 58% / 61% 36% 64% 39%; transform: rotate(12deg); }
+.concept-phone--clean .concept-phone__orb { border-radius: 18px; transform: rotate(0); }
+.concept-phone--warm .concept-phone__orb { border-radius: 50% 50% 42% 58%; transform: rotate(-5deg); }
 .concept-phone__nav { position: absolute; right: 13px; bottom: 13px; left: 13px; display: flex; justify-content: space-around; }
 .concept-phone__nav b { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.35); }
 .concept-phone__nav b:first-child { background: var(--orange); }
@@ -1260,11 +1285,13 @@ body.designer-open { overflow: hidden; }
   .concept-phone__notch { top: 5px; width: 38px; height: 5px; }
   .concept-phone__top { font-size: 5px; }
   .concept-phone__top i { width: 10px; height: 10px; }
+  .concept-phone__brand { margin-top: 10px; }
+  .concept-phone__brand strong { font-size: 9px; }
+  .concept-phone__brand small, .concept-phone__screen-copy small { font-size: 5px; }
+  .concept-phone__screen-copy strong { font-size: 7px; }
   .concept-phone__orb { margin: 13px 0 8px; }
-  .concept-phone__line { height: 3px; margin: 4px 0; }
-  .concept-phone__line--wide { height: 5px; }
   .concept-phone__cards { margin-top: 9px; }
-  .concept-phone__cards span { height: 28px; }
+  .concept-phone__cards span { height: 28px; font-size: 4px; }
 }
 
 @media (max-width: 480px) {

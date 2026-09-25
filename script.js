@@ -104,35 +104,68 @@
   const progressLabel = document.getElementById('designerProgressLabel');
   const previewCategory = document.getElementById('previewCategory');
   const previewGreeting = document.getElementById('previewGreeting');
+  const previewAppName = document.getElementById('previewAppName');
+  const previewTagline = document.getElementById('previewTagline');
+  const previewScreenTitle = document.getElementById('previewScreenTitle');
+  const previewScreenMeta = document.getElementById('previewScreenMeta');
+  const previewCards = [...(designer?.querySelectorAll('.concept-phone__cards span') || [])];
   const previewNote = document.getElementById('previewNote');
   const conceptPhone = document.getElementById('conceptPhone');
+  const designerSummary = document.getElementById('designerSummary');
   let designerStep = 0;
   let lastDesignerTrigger;
   const designerAnswers = () => Object.fromEntries(
-    ['category', 'audience', 'style', 'outcome'].map(name => [name, designer?.querySelector(`input[name="${name}"]:checked`)?.value || 'Not decided yet'])
+    ['appName', 'appSlogan', 'category', 'audience', 'style', 'outcome'].map(name => [name, designer?.querySelector(`[name="${name}"]${name === 'appName' || name === 'appSlogan' ? '' : ':checked'}`)?.value.trim() || 'Not decided yet'])
   );
+
+  const titleCase = value => value === 'Not decided yet' ? value : value.replace(/^A /, '').replace(/^a /, '');
+  const styleMap = {
+    'Bold and energetic': ['#e1232b', '#ffb612', 'concept-phone--bold'],
+    'Warm and human': ['#ffb612', '#e1232b', 'concept-phone--warm'],
+    'Calm and premium': ['#001489', '#00853f', 'concept-phone--calm'],
+    'Playful and expressive': ['#00853f', '#ffb612', 'concept-phone--playful'],
+    'Clean and confident': ['#5b8cff', '#7ce2c3', 'concept-phone--clean']
+  };
+  const contentMap = {
+    'A marketplace': ['Browse nearby', 'Fresh finds for you', ['Discover', 'Nearby', 'Saved']],
+    'A community platform': ['Your people, closer', 'See what is happening', ['Feed', 'Groups', 'Events']],
+    'A business tool': ['Make work flow', 'Your day, at a glance', ['Tasks', 'Team', 'Reports']],
+    'A booking or service app': ['Find your next service', 'Simple from start to finish', ['Search', 'Bookings', 'Help']],
+    'Something new': ['A better way forward', 'Built around your idea', ['Start', 'Explore', 'More']]
+  };
 
   const updateDesigner = () => {
     designerSteps.forEach((step, index) => step.classList.toggle('is-active', index === designerStep));
     const answers = designerAnswers();
     const isFinal = designerStep === designerSteps.length - 1;
     if (progressBar) progressBar.style.width = `${((designerStep + 1) / designerSteps.length) * 100}%`;
-    if (progressLabel) progressLabel.textContent = `Question ${designerStep + 1} of ${designerSteps.length}`;
+    if (progressLabel) progressLabel.textContent = `Step ${designerStep + 1} of ${designerSteps.length}`;
     if (designerBack) designerBack.disabled = designerStep === 0;
     if (designerNext) designerNext.style.display = isFinal ? 'none' : 'inline-flex';
     if (designerSubmit) designerSubmit.style.display = isFinal ? 'inline-flex' : 'none';
-    if (previewCategory) previewCategory.textContent = answers.category === 'Not decided yet' ? 'your idea' : answers.category.toLowerCase();
-    if (previewGreeting) previewGreeting.textContent = answers.audience === 'Not decided yet' ? 'Good things, coming up' : `Made for ${answers.audience.toLowerCase()}`;
-    if (previewNote) previewNote.textContent = answers.style === 'Not decided yet' ? 'A starting point is already taking shape.' : `${answers.style} energy, with ${answers.outcome.toLowerCase()} in mind.`;
-    if (conceptPhone && answers.style !== 'Not decided yet') {
-      const styleMap = { 'Bold and energetic': ['#e1232b', '#ffb612'], 'Warm and human': ['#ffb612', '#e1232b'], 'Calm and premium': ['#001489', '#00853f'], 'Playful and expressive': ['#00853f', '#ffb612'] };
+    if (previewCategory) previewCategory.textContent = answers.category === 'Not decided yet' ? 'your idea' : titleCase(answers.category).toLowerCase();
+    if (previewAppName) previewAppName.textContent = answers.appName === 'Not decided yet' ? 'Your app' : answers.appName;
+    if (previewTagline) previewTagline.textContent = answers.appSlogan === 'Not decided yet' ? 'A starting point taking shape' : answers.appSlogan;
+    if (previewGreeting) previewGreeting.textContent = answers.audience === 'Not decided yet' ? 'Good things, coming up' : `Made for ${titleCase(answers.audience).toLowerCase()}`;
+    if (previewNote) previewNote.textContent = answers.style === 'Not decided yet' ? 'A starting point is already taking shape.' : `${answers.style} energy, with ${answers.outcome === 'Not decided yet' ? 'your big win' : answers.outcome.toLowerCase()} in mind.`;
+    if (conceptPhone) {
       const colors = styleMap[answers.style] || styleMap['Bold and energetic'];
       conceptPhone.style.setProperty('--concept-a', colors[0]);
       conceptPhone.style.setProperty('--concept-b', colors[1]);
+      conceptPhone.className = `concept-phone ${colors[2]}`;
+      const content = contentMap[answers.category] || contentMap['Something new'];
+      if (previewScreenTitle) previewScreenTitle.textContent = content[0];
+      if (previewScreenMeta) previewScreenMeta.textContent = answers.audience === 'Not decided yet' ? content[1] : `For ${titleCase(answers.audience).toLowerCase()}`;
+      previewCards.forEach((card, index) => { card.textContent = content[2][index]; });
+    }
+    if (designerSummary) {
+      const chosen = [answers.appName !== 'Not decided yet' ? answers.appName : 'Unnamed app', answers.category, answers.audience, answers.style, answers.outcome]
+        .map(titleCase);
+      designerSummary.textContent = `Your concept: ${chosen[0]} · ${chosen.slice(1).join(' · ')}`;
     }
     if (designerSubmit) {
-      const subject = encodeURIComponent(`App idea: ${answers.category}`);
-      const body = encodeURIComponent(`Hi SAF AI,\n\nI'd like to talk about an app.\n\nAbout: ${answers.category}\nFor: ${answers.audience}\nFeel: ${answers.style}\nPrimary outcome: ${answers.outcome}\n\nLet's build the real thing.`);
+      const subject = encodeURIComponent(`App idea: ${answers.appName === 'Not decided yet' ? answers.category : answers.appName}`);
+      const body = encodeURIComponent(`Hi SAF AI,\n\nI'd like to talk about an app.\n\nName: ${answers.appName}\nSlogan: ${answers.appSlogan}\nAbout: ${answers.category}\nFor: ${answers.audience}\nFeel: ${answers.style}\nPrimary outcome: ${answers.outcome}\n\nLet's build the real thing.`);
       designerSubmit.href = `mailto:info@saf-ai.co.za?subject=${subject}&body=${body}`;
     }
   };
@@ -160,18 +193,24 @@
   designer?.querySelectorAll('[data-close-designer]').forEach(control => control.addEventListener('click', closeDesigner));
   designerBack?.addEventListener('click', () => { if (designerStep > 0) { designerStep -= 1; updateDesigner(); designerSteps[designerStep].querySelector('input')?.focus(); } });
   designerNext?.addEventListener('click', () => {
-    if (!designerSteps[designerStep].querySelector('input:checked')) {
-      designerSteps[designerStep].querySelector('input')?.focus();
+    if (!isCurrentStepComplete()) {
+      designerSteps[designerStep].querySelector('[name="appName"], input:not([type="radio"])')?.focus();
+      designerSteps[designerStep].querySelector('input:checked')?.focus();
       return;
     }
     designerStep += 1;
     updateDesigner();
     designerSteps[designerStep].querySelector('input')?.focus();
   });
-  designer?.querySelectorAll('input').forEach(input => input.addEventListener('change', () => {
+  designer?.querySelectorAll('input').forEach(input => input.addEventListener(input.type === 'text' ? 'input' : 'change', () => {
     updateDesigner();
-    if (designerStep < designerSteps.length - 1) designerNext?.focus();
+    if (input.type !== 'text' && designerStep < designerSteps.length - 1) designerNext?.focus();
   }));
+  const isCurrentStepComplete = () => {
+    const step = designerSteps[designerStep];
+    if (designerStep === 0) return Boolean(step.querySelector('[name="appName"]')?.value.trim());
+    return Boolean(step.querySelector('input:checked'));
+  };
   designerSubmit?.addEventListener('click', () => document.dispatchEvent(new CustomEvent('safai:designer-completed', { detail: designerAnswers() })));
   document.addEventListener('keydown', event => {
     if (!designer?.classList.contains('is-open')) return;
