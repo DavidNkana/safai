@@ -117,7 +117,7 @@
         <a href="#about">About</a>
         <a href="#leadership">Leadership</a>
         <a href="#pricing">Pricing</a>
-        <a href="#contact">Get in touch</a>
+         <button type="button" class="nav__design-trigger" data-open-designer>Design Your App</button>
       </nav>
       <a href="#pricing" class="nav__cta">Partner with us</a>
       <button class="nav__menu" id="navMenu" aria-label="Open menu" aria-expanded="false">
@@ -131,10 +131,91 @@
       <a href="#about">About</a>
       <a href="#leadership">Leadership</a>
       <a href="#pricing">Pricing</a>
-      <a href="#contact">Get in touch</a>
+       <button type="button" class="nav__design-trigger" data-open-designer>Design Your App</button>
       <a href="#pricing" class="nav__cta nav__cta--mobile">Partner with us</a>
     </div>
   </header>
+
+  <!-- App designer: a lightweight brief builder that turns curiosity into a useful first conversation. -->
+  <div class="designer" id="appDesigner" aria-hidden="true">
+    <div class="designer__backdrop" data-close-designer></div>
+    <section class="designer__dialog" role="dialog" aria-modal="true" aria-labelledby="designerTitle" aria-describedby="designerIntro" tabindex="-1">
+      <button type="button" class="designer__close" data-close-designer aria-label="Close app designer">&times;</button>
+      <div class="designer__layout">
+        <div class="designer__content">
+          <span class="eyebrow"><span class="eyebrow__bar"></span>App designer</span>
+          <h2 class="designer__title" id="designerTitle">Design it.<br/><span class="grad grad--orange">We develop it.</span></h2>
+          <p class="designer__intro" id="designerIntro">Let's build the real thing for you. Four quick choices and we'll have a direction worth talking about.</p>
+
+          <div class="designer__progress" aria-live="polite">
+            <span class="designer__progress-label" id="designerProgressLabel">Question 1 of 4</span>
+            <div class="designer__progress-track"><span id="designerProgressBar"></span></div>
+          </div>
+
+          <form class="designer__form" id="designerForm">
+            <fieldset class="designer__step is-active" data-step="0">
+              <legend>What is the app about?</legend>
+              <p class="designer__hint">Pick the lane that feels closest.</p>
+              <div class="designer__options">
+                <label class="designer__option"><input type="radio" name="category" value="A marketplace"><span>Marketplace</span><small>Connect people, products or services</small></label>
+                <label class="designer__option"><input type="radio" name="category" value="A community platform"><span>Community</span><small>Bring a local audience closer</small></label>
+                <label class="designer__option"><input type="radio" name="category" value="A business tool"><span>Business tool</span><small>Make work simpler and smarter</small></label>
+                <label class="designer__option"><input type="radio" name="category" value="Something new"><span>Something new</span><small>A fresh idea with room to grow</small></label>
+              </div>
+            </fieldset>
+            <fieldset class="designer__step" data-step="1">
+              <legend>Who is it for?</legend>
+              <p class="designer__hint">The people you want to make life better for.</p>
+              <div class="designer__options">
+                <label class="designer__option"><input type="radio" name="audience" value="Everyday consumers"><span>Everyday consumers</span><small>Make a daily moment easier</small></label>
+                <label class="designer__option"><input type="radio" name="audience" value="Small businesses"><span>Small businesses</span><small>Help local operators move forward</small></label>
+                <label class="designer__option"><input type="radio" name="audience" value="A community or network"><span>A community</span><small>Create a place to belong</small></label>
+                <label class="designer__option"><input type="radio" name="audience" value="A specific audience"><span>A specific audience</span><small>You already know exactly who</small></label>
+              </div>
+            </fieldset>
+            <fieldset class="designer__step" data-step="2">
+              <legend>What should it feel like?</legend>
+              <p class="designer__hint">Choose the energy people should feel when they open it.</p>
+              <div class="designer__options">
+                <label class="designer__option"><input type="radio" name="style" value="Bold and energetic"><span>Bold &amp; energetic</span><small>Big colour, instant momentum</small></label>
+                <label class="designer__option"><input type="radio" name="style" value="Warm and human"><span>Warm &amp; human</span><small>Friendly, familiar and inviting</small></label>
+                <label class="designer__option"><input type="radio" name="style" value="Calm and premium"><span>Calm &amp; premium</span><small>Considered, focused and refined</small></label>
+                <label class="designer__option"><input type="radio" name="style" value="Playful and expressive"><span>Playful &amp; expressive</span><small>Unexpected details and delight</small></label>
+              </div>
+            </fieldset>
+            <fieldset class="designer__step" data-step="3">
+              <legend>What is the big win?</legend>
+              <p class="designer__hint">The outcome that would make this app a success.</p>
+              <div class="designer__options">
+                <label class="designer__option"><input type="radio" name="outcome" value="Grow revenue"><span>Grow revenue</span><small>Turn attention into transactions</small></label>
+                <label class="designer__option"><input type="radio" name="outcome" value="Build a loyal community"><span>Build a loyal community</span><small>Give people a reason to return</small></label>
+                <label class="designer__option"><input type="radio" name="outcome" value="Make a service easier"><span>Make a service easier</span><small>Remove friction from the everyday</small></label>
+                <label class="designer__option"><input type="radio" name="outcome" value="Create measurable impact"><span>Create measurable impact</span><small>Move a meaningful local metric</small></label>
+              </div>
+            </fieldset>
+            <div class="designer__controls">
+              <button type="button" class="btn btn--ghost designer__back" data-designer-back disabled>Back</button>
+              <button type="button" class="btn btn--primary designer__next" data-designer-next>Next <span aria-hidden="true">→</span></button>
+              <a class="btn btn--primary designer__submit" id="designerSubmit" href="mailto:info@saf-ai.co.za">Let's talk about your app <span aria-hidden="true">→</span></a>
+            </div>
+          </form>
+        </div>
+        <div class="designer__preview" aria-hidden="true">
+          <div class="designer__preview-label">Live concept / <span id="previewCategory">your idea</span></div>
+          <div class="concept-phone" id="conceptPhone">
+            <div class="concept-phone__notch"></div>
+            <div class="concept-phone__top"><span id="previewGreeting">Good things, coming up</span><i></i></div>
+            <div class="concept-phone__orb"></div>
+            <div class="concept-phone__line concept-phone__line--wide"></div>
+            <div class="concept-phone__line"></div>
+            <div class="concept-phone__cards"><span></span><span></span><span></span></div>
+            <div class="concept-phone__nav"><b></b><b></b><b></b><b></b></div>
+          </div>
+          <p class="designer__preview-note" id="previewNote">A starting point is already taking shape.</p>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <main id="top">
     <!-- Hero -->
@@ -282,7 +363,7 @@
         <div class="section__head section__head--row">
           <div>
             <span class="eyebrow"><span class="eyebrow__bar"></span>Portfolio</span>
-            <h2 class="section__title">Built for the way<br/><span class="grad grad--orange">Mzansi moves.</span></h2>
+             <h2 class="section__title">See how we<br/><span class="grad grad--orange">got them there.</span></h2>
           </div>
           <p class="section__sub">Three products. Three different everyday problems. All designed, shipped and operated with local context at the centre.</p>
         </div>
