@@ -699,9 +699,10 @@ body.designer-open { overflow: hidden; }
 /* ===== Portfolio ===== */
 .projects {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
+.project--pink:hover { border-color: rgba(246, 156, 190, .7); background: rgba(246, 156, 190, .04); }
 .project {
   background: var(--surface);
   border: 1px solid var(--border);
