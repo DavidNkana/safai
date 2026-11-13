@@ -730,6 +730,9 @@ body.designer-open { overflow: hidden; }
 }
 .project--green .project__screens { background: radial-gradient(circle at 50% 35%, rgba(0,133,63,.26), transparent 58%), #111118; }
 .project--blue .project__screens { background: radial-gradient(circle at 50% 35%, rgba(0,20,137,.35), transparent 58%), #111118; }
+.project--gold .project__screens { background: radial-gradient(circle at 50% 35%, rgba(151,30,50,.34), transparent 58%), #111118; }
+.project--gold:hover { border-color: rgba(201,162,39,.6); background: rgba(201,162,39,.04); }
+.project--gold .project__number { color: #c9a227; }
 .project__screens::before {
   content: '';
   position: absolute;
