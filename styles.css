@@ -992,6 +992,35 @@ body.designer-open { overflow: hidden; }
   line-height: 1;
 }
 .plan--featured .plan__amount { color: var(--orange); }
+.plan__terms {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .03);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+.plan__terms-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(0, 133, 63, .18);
+}
+.plan--featured .plan__terms {
+  border-color: rgba(225, 35, 43, .35);
+  background: rgba(225, 35, 43, .07);
+}
+.plan--featured .plan__terms-dot {
+  background: var(--orange);
+  box-shadow: 0 0 0 3px rgba(225, 35, 43, .18);
+}
 .plan__desc {
   color: var(--text-muted);
   font-size: 14.5px;
